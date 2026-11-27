@@ -98,6 +98,17 @@ class BleFragmentationTest {
         }
     }
     @Test
+    fun rejectsFrameBudgetAboveGattAttributeValueLimit() {
+        assertThrows(IllegalArgumentException::class.java) {
+            BleFragmenter.fragment(ByteArray(1), maxFrameBytes = 513, transferId = 8)
+        }
+        val fragment = BleFragmenter.fragment(
+            ByteArray(1), maxFrameBytes = BleFragment.MAX_FRAME_BYTES, transferId = 9
+        ).single()
+        assertTrue(fragment.encode().size <= 512)
+    }
+
+    @Test
     fun concurrentFragmentsCompleteExactlyOnce() {
         val packet = ByteArray(256) { it.toByte() }
         val fragments = BleFragmenter.fragment(packet, maxFrameBytes = 40, transferId = 55)
