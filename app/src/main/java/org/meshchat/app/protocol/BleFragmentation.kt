@@ -55,7 +55,7 @@ class BleFragment private constructor(
         const val MAX_CHUNK_BYTES = 0xFFFF - HEADER_BYTES
         const val MAX_PACKET_BYTES = 65_586
         const val MAX_FRAGMENT_COUNT = 21_862
-        const val MAX_FRAME_BYTES = 0xFFFF
+        const val MAX_FRAME_BYTES = 512
         const val MAX_TRANSFER_ID = 0xFFFF_FFFFL
 
         private const val MAGIC: Short = 0x4D46 // ASCII "MF"
