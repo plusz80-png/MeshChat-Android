@@ -25,7 +25,7 @@ The header is 17 bytes. The transfer ID is not an identity or authentication cre
 
 `BleFragmenter.fragment` takes `maxFrameBytes`, the actual maximum bytes available for one GATT characteristic payload. For a negotiated ATT MTU, normally use `mtu - 3` (ATT protocol overhead); do not pass the raw MTU.
 
-The minimum supported GATT payload budget is 20 bytes (ATT MTU 23), leaving a 3-byte fragment payload. This works at the BLE minimum but is intentionally inefficient. Prefer a larger negotiated MTU when both devices support it. The sender must still honor the actual characteristic write budget and write/notification limits.
+The supported characteristic-value budget is 20–512 bytes. The upper bound follows the 512-byte maximum GATT attribute value; the actual write budget is the minimum of 512 and the negotiated ATT MTU minus 3. At the minimum ATT MTU 23, this leaves a 3-byte fragment payload. This works at the BLE minimum but is intentionally inefficient. Prefer a larger negotiated MTU when both devices support it. The sender must still honor the actual characteristic write budget and write/notification limits.
 
 ## Reassembly limits
 
